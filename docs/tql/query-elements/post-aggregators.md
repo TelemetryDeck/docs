@@ -266,7 +266,7 @@ The example is for Theta Sketch Estimate post-aggregator and Theta Sketch Set Op
 **Required**: true
 
 **Property**: `type`</br>
-**Description**: must be 'thetaSketchEstimate'.</br>
+**Description**: must be 'thetaSketchSetOp'.</br>
 **Required**: true
 
 ---
