@@ -1,8 +1,8 @@
 ---
 title: Context
 tags:
-- app analytics
-- web analytics
+  - app analytics
+  - web analytics
 ---
 
 ## Introduction
@@ -32,12 +32,12 @@ If you specify a query context with your query, you can specify for how long it 
 
 **Property Reference**
 
-**Property**: `timeout`</br>
-**Description**: query timeout in millis, beyond which unfinished queries will be cancelled.</br>
+**Property**: `timezone`</br>
+**Description**: What timezone should be used to bucket items with the given granularity? Usually we split days at midnight UTC, but with a timezone set, we can split days at midnight of the time zone. Requires a timezone format as supplied by web browsers, e.g. "Europe/Berlin" or "America/Los_Angeles".</br>
 **Required**: false
 
 **Property**: `priority`</br>
-**Description**: the Query Priority. Queries with higher priority get precedence for in the query queue. Possible values are ‘-1’, ‘0’, ‘1’. Defaults to ‘0’.</br>
+**Description**: the Query Priority. Queries with higher priority get precedence for in the query queue. Possible values are ‘-1’, ‘0’, ‘1’, '2'. Defaults to ‘0’.</br>
 **Required**: false
 
 **Property**: `grandTotal`</br>
