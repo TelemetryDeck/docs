@@ -10,6 +10,7 @@
 
 
 repo_url = "https://github.com/TelemetryDeck/docs"
+edit_uri = "edit/main/docs/"
 
 # The site_name is shown in the page header and the browser window title
 #
