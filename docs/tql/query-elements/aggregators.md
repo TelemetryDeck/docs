@@ -93,7 +93,7 @@ Following you can find information regarding the different aggregators available
 **Required**: true
 
 **Property**: `fieldName`</br>
-**Description**: the name of the metric column used for the respective aggregator. Must be a field containing numeric values. To count events must be 'clientUser'.</br>
+**Description**: the name of the metric column used for the respective aggregator. To count events must be 'clientUser'.</br>
 **Required**: true
 
 **Property**: `type`</br>
