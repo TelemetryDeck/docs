@@ -6,6 +6,22 @@ If your app qualifies as a DiGA (Digitale Gesundheits App), you are required to 
 
 To use TelemetryDeck for AbEM, first contact support to enable the DiGA AbEM feature for your organization, then send the correct events via the SDK.
 
+=== "Swift SDK 3"
+
+    ```swift
+    // Patient has signed up for treatment
+    await TelemetryDeck.event("TelemetryDeck.DIGA.Treatment.started")
+
+    // Patient has entirely finished treatment successfully
+    await TelemetryDeck.event("TelemetryDeck.DIGA.Treatment.finished")
+
+    // Patient has started a therapeutic session
+    await TelemetryDeck.startHeartbeatEvents(.minute)
+
+    // Patient has finished a therapeutic session
+    await TelemetryDeck.stopHeartbeatEvents()
+    ```
+
 ## Required Events
 
 You'll need to send these types of events to TelemetryDeck to correctly perform the performance measurements:
@@ -28,14 +44,4 @@ If the user **successfully** finishes their treatment, send a `TelemetryDeck.DIG
 
 ## Heartbeat events
 
-DiGA AbEM is based on how many minutes an application is actually used, and to accurrately measure this on devices where the application could be forced to quit at any moment, we use individual heartbeat events. These heartbeats need to be sent at the beginning of every minute of actual therapeutic sessions. Use the SDK's convenience methods to do so:
-
-=== "Swift SDK 3"
-
-    ```swift
-    // Patient has started a therapeutic session
-    await TelemetryDeck.startHeartbeatEvents(.minute)
-
-    // Patient has finished a therapeutic session
-    await TelemetryDeck.stopHeartbeatEvents()
-    ```
+DiGA AbEM is based on how many minutes an application is actually used, and to accurrately measure this on devices where the application could be forced to quit at any moment, we use individual heartbeat events. These heartbeats need to be sent at the beginning of every minute of actual therapeutic sessions. Use the SDK's convenience methods to send heartbeats.
