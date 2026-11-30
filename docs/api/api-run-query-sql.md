@@ -14,7 +14,7 @@ description: Using the TelemetryDeck API, you can run an SQL query and retrieve 
 
 ## Running the query
 
-POST your query to the `/api/v4/query/sql` endpoint. The endpoint runs the query and returns the results in the same response. Please allow up to 2 minutes query execution time for very complicated requests.
+POST your query to the `/api/v4/query/sql` endpoint. The endpoint runs the query and returns the results in the same response. Please allow up to 2 minutes query execution time for complex requests.
 
 === "Request"
 

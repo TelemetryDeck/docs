@@ -18,7 +18,7 @@ TelemetryDeck Query Language (TQL) is a JSON-based language for querying time-se
 
 ## Running the query
 
-POST your query to the `/api/v4/query/tql` endpoint. The endpoint runs the query and returns the results in the same response. Please allow up to 2 minutes query execution time for very complicated requests.
+POST your query to the `/api/v4/query/tql` endpoint. The endpoint runs the query and returns the results in the same response. Please allow up to 2 minutes query execution time for complex requests.
 
 Request:
 
