@@ -32,7 +32,7 @@ You'll need to send these types of events to TelemetryDeck to correctly perform 
 
 Note that you need to send all three types to perform a good measurement according to the AbEM regulations. Read on for details on how to implement them.
 
-In this context, a treatment is defined as the entire period where the app is paid for by the health provider, not one session. The average user will have one treatment, not multple.
+In this context, a treatment is defined as the entire period where the app is paid for by the health provider, not one session. The average user will have one treatment, not multiple.
 
 ## Treatment started and finished events
 
@@ -44,4 +44,4 @@ If the user **successfully** finishes their treatment, send a `TelemetryDeck.DIG
 
 ## Heartbeat events
 
-DiGA AbEM is based on how many minutes an application is actually used, and to accurrately measure this on devices where the application could be forced to quit at any moment, we use individual heartbeat events. These heartbeats need to be sent at the beginning of every minute of actual therapeutic sessions. Use the SDK's convenience methods to send heartbeats.
+DiGA AbEM is based on how many minutes an application is actually used, and to accurately measure this on devices where the application could be forced to quit at any moment, we use individual heartbeat events. These heartbeats need to be sent at the beginning of every minute of actual therapeutic sessions. Use the SDK's convenience methods to send heartbeats.
