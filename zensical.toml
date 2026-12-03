@@ -104,6 +104,7 @@ nav = [
                 { "Retention" = "basics/retention.md" },
                 { "Metrics" = "basics/metrics.md" },
                 { "Built-in Presets" = [
+                    { "DiGA AbEM" = "articles/preset-diga-abem.md" },
                     { "Purchases" = "articles/preset-purchases.md" },
                     { "Errors" = "articles/preset-errors.md" },
                     { "Navigation signals" = "articles/navigation-signals.md" },
