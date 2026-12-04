@@ -55,7 +55,7 @@ There is an implementation to display funnel queries graphically. This can be ap
 ```
 <!-- End_Use_Case -->  
 
-## Property Reference
+### Property Reference
 
 Here is a detailed overview of all available properties for Funnel Queries.
 <!-- Start_Property_Reference -->  
