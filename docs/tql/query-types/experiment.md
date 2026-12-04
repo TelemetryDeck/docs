@@ -13,7 +13,7 @@ An Experiment Query compares two sets of users to find out which of them is reac
 ## Core Concepts & Examples
 
 Following you can find additional information and a practical example.
-
+<!-- Start_Use_Case -->  
 **Use Case**: Payscreen Experiment
 
 **Explanation**: Compares Payscreen A and Payscreen B, which will return metrics to judge which is more successful (assuming the respective events are implemented).
@@ -63,47 +63,69 @@ The output of an experiment query is a list of objects with the following proper
   }
 }
 ```
+<!-- End_Use_Case -->  
 
 ### Property Reference
 
 Here is a detailed overview of all available properties for Experiment Queries.
-
+<!-- Start_Property_Reference -->  
+<!-- Start_Property -->  
 **Property**: `queryType`</br>
 **Description**: for this type has to be 'experiment'.</br>
 **Required**: true
+<!-- End_Property -->  
 
+<!-- Start_Property -->  
 **Property**: `dataSource`</br>
 **Description**: defaults to namespace, should usually not be changed.</br>
 **Required**: false
+<!-- End_Property -->  
 
+<!-- Start_Property -->  
 **Property**: `relativeIntervals`</br>
 **Description**: see also respective section; the time intervals to query, specified as relative to time of query (if neither relativeIntervals nor intervals are set, the time period of the date picker in the dashboard is applied).</br>
 **Required**: false
+<!-- End_Property -->  
 
+<!-- Start_Property -->  
 **Property**: `intervals`</br>
 **Description**: a JSON Object representing ISO-8601 Intervals. This defines the time ranges to run the query over, specified as absolute time intervals (if neither relativeIntervals nor intervals are set, the time period of the date picker in the dashboard is applied).</br>
 **Required**: false
+<!-- End_Property -->  
 
+<!-- Start_Property -->  
 **Property**: `granularity`</br>
 **Description**: see also respective section; defines the granularity of the query. Potential values are 'hour', 'day', 'week', 'month', 'quarter', 'year' and 'all'.</br>
 **Required**: true
+<!-- End_Property -->  
 
+<!-- Start_Property -->  
 **Property**: `filter`</br>
 **Description**: see also respective section; a filter that is applied to the query.</br>
 **Required**: false
+<!-- End_Property -->  
 
+<!-- Start_Property -->  
 **Property**: `sample1`</br>
 **Description**: the first sample to compare, i.e. the control group in the experiment. It must have a name and a filter property. The filter property is used to select signals of all users that are part of the sample.</br>
 **Required**: true
+<!-- End_Property -->  
 
+<!-- Start_Property -->  
 **Property**: `sample2`</br>
 **Description**: the second sample to compare, i.e. the test group in the experiment. It must have a name and a filter property. The filter property is used to select signals of all users that are part of the sample.</br>
 **Required**: true
+<!-- End_Property -->  
 
+<!-- Start_Property -->  
 **Property**: `successCriterion`</br>
 **Description**: the success criterion to use for the experiment. It must have a name and a filter property. The filter property is used to select signals of all users that are part of the sample.</br>
 **Required**: true
+<!-- End_Property -->  
 
+<!-- Start_Property -->  
 **Property**: `context`</br>
 **Description**: see also respective section; a QueryContext object that specifies how the query is calculated and cached.</br>
 **Required**: false
+<!-- End_Property -->  
+<!-- End_Property_Reference -->  
