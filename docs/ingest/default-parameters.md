@@ -45,6 +45,8 @@ Information about the device running the application, such as operating system, 
 - `TelemetryDeck.Device.timeZone` (String): The time zone of the device.
 - `TelemetryDeck.Device.screenDensity` (Double): The screen density of the device.
 - `TelemetryDeck.Device.brand` (String): The brand of the device.
+- `TelemetryDeck.Device.formFactor` (String): One of `phone`, `tablet`, `desktop` or `unknown`. Web events only.
+- `TelemetryDeck.Device.isTouchCapable` (Bool): Whether the device has a touch screen. Web events only.
 
 ## Run Context
 
@@ -97,7 +99,48 @@ Web analytics have their own sets of parameters that are usually determined by t
 
 By default the Web SDK sends events of type `pageview` with the following parameters. Web SDK 3.0 and later also send one `TelemetryDeck.Web.pageLeave` event per page load, see [Page Engagement](#page-engagement) below.
 
-These parameters are currently not namespaced. Expect this to change in the future.
+Each web parameter below has an old name without a namespace. Most parameters also have a namespaced name. The web ingest API sends both names with every web event, on the v3 web events endpoint and on the older `/v2/w/` endpoint. Use the namespaced names for new insights. The old names stay for existing insights and for older data.
+
+#### Namespaced Names
+
+| Old name | Namespaced name |
+| --- | --- |
+| `platform` | `TelemetryDeck.Device.platform` and `TelemetryDeck.Device.operatingSystem` |
+| `systemVersion` | `TelemetryDeck.Device.systemVersion` |
+| `majorSystemVersion` | `TelemetryDeck.Device.systemMajorVersion` |
+| `majorMinorSystemVersion` | `TelemetryDeck.Device.systemMajorMinorVersion` |
+| `modelName` | `TelemetryDeck.Device.brand` and `TelemetryDeck.Device.modelName` |
+| `isMobile`, `isTablet`, `isDesktop` | `TelemetryDeck.Device.formFactor` |
+| `isTouchCapable` | `TelemetryDeck.Device.isTouchCapable` |
+| `browser` | `TelemetryDeck.Web.Browser.name` |
+| `browserVersion` | `TelemetryDeck.Web.Browser.Version.full`, `TelemetryDeck.Web.Browser.Version.major`, `TelemetryDeck.Web.Browser.Version.majorMinor` |
+| `isBot` | `TelemetryDeck.Web.Bot.isBot` |
+| `url` | `TelemetryDeck.Web.Page.url` |
+| `host` | `TelemetryDeck.Web.Page.host` |
+| `path` | `TelemetryDeck.Web.Page.path` |
+| `scheme` | `TelemetryDeck.Web.Page.scheme` |
+| `referrer` | `TelemetryDeck.Web.Referrer.url` |
+| `combinedSource` | `TelemetryDeck.Web.Campaign.source` |
+| `utm_medium` | `TelemetryDeck.Web.Campaign.medium` |
+| `utm_campaign` | `TelemetryDeck.Web.Campaign.name` |
+| `utm_term` | `TelemetryDeck.Web.Campaign.term` |
+| `utm_content` | `TelemetryDeck.Web.Campaign.content` |
+| `GCLID` | `TelemetryDeck.Web.Campaign.googleClickID` |
+| `MSCLKID` | `TelemetryDeck.Web.Campaign.microsoftClickID` |
+| `country.isoCode` | `TelemetryDeck.Location.countryCode` |
+| `country.isInEuropeanUnion` | `TelemetryDeck.Location.isInEuropeanUnion` |
+| `continent.code` | `TelemetryDeck.Location.continentCode` |
+| `locale` | `TelemetryDeck.UserPreference.language` and `TelemetryDeck.UserPreference.region` |
+
+`device`, `ref`, `source`, `src` and `utm_source` have no namespaced name.
+
+Some namespaced values are different from the old values:
+
+- `TelemetryDeck.Device.formFactor` (String) is one of `phone`, `tablet`, `desktop` or `unknown`. It replaces the three booleans `isMobile`, `isTablet` and `isDesktop`.
+- `TelemetryDeck.Device.modelName` (String) is the model only, e.g. `iPhone`. `TelemetryDeck.Device.brand` holds the brand, e.g. `Apple`. The old `modelName` holds both, e.g. `Apple iPhone`.
+- `TelemetryDeck.Device.systemMajorVersion` (String) is also set when the version has only one part, e.g. `10` for Windows 10. The old `majorSystemVersion` is empty in that case.
+- `TelemetryDeck.UserPreference.language` (String) is the first part of `locale`, e.g. `en` for `en-US`. `TelemetryDeck.UserPreference.region` (String) is the last part, e.g. `US`, when that part has two letters.
+- The namespaced booleans `TelemetryDeck.Device.isTouchCapable`, `TelemetryDeck.Web.Bot.isBot` and `TelemetryDeck.Location.isInEuropeanUnion` are `true` or `false` on both endpoints.
 
 #### Client Data
 
@@ -153,7 +196,7 @@ TelemetryDeck will extract these URL parameters from the URL and offer them as p
 - `isDesktop` (Bool): Whether the device is a desktop, extracted from the user agent string.
 - `isBot` (Bool): Whether the device is a bot, extracted from the user agent string and additional heuristics.
 
-Events from the v3 web endpoint store these booleans as `true` and `false`. Events from the older `/v2/w/` endpoint store them as `True` and `False`. Filter on both spellings when you query data from both.
+Events from the v3 web endpoint store these booleans as `true` and `false`. Events from the older `/v2/w/` endpoint store them as `True` and `False`. Filter on both spellings when you query data from both. The [namespaced](#namespaced-names) booleans are `true` and `false` on both endpoints.
 
 #### Page Engagement
 
