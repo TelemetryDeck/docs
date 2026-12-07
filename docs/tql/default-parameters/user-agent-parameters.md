@@ -12,6 +12,8 @@ By default the web SDK will send events of type pageView.
 
 Following are parameters with data extracted from user agent string. Each parameter has an old name without a namespace. Most parameters also have a namespaced name. The server sends both names with every web event. Use the namespaced names for new insights. See [Namespaced Names](../../ingest/default-parameters.md#namespaced-names) for the differences between the old and the new values.
 
+Web SDK 3.0 and later read some values from the browser itself, for example the real system version. For these values the namespaced parameter holds the value from the browser, and the old name holds the value from the user agent string. See [Client Data](../../ingest/default-parameters.md#client-data) for the list.
+
 ## Parameters
 
 **Name**: `systemVersion`</br>

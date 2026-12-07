@@ -150,6 +150,30 @@ The Web SDK sends these with every event:
 - `referrer` (String): The URL of the page that referred the visitor, e.g. `https://example.com`. Empty if there is none.
 - `TelemetryDeck.SDK.name`, `TelemetryDeck.SDK.version`, `TelemetryDeck.SDK.nameAndVersion` (String): See [SDK](#sdk) above. Web SDK 3.0 sends these instead of the deprecated `telemetryClientVersion`.
 
+Web SDK 3.0 and later also send these values, which only the browser knows:
+
+- `TelemetryDeck.Device.screenResolutionWidth`, `TelemetryDeck.Device.screenResolutionHeight` (Double): The size of the screen in CSS pixels.
+- `TelemetryDeck.Device.screenScaleFactor` (Double): The device pixel ratio, e.g. `2`.
+- `TelemetryDeck.Device.orientation` (String): `Portrait` or `Landscape`.
+- `TelemetryDeck.Device.timeZone` (String): The offset from UTC, e.g. `UTC+1` or `UTC-3:30`.
+- `TelemetryDeck.Device.isTouchCapable` (Bool): Whether the device has a touch screen.
+- `TelemetryDeck.Web.Viewport.widthClass` (String): The width of the browser viewport in CSS pixels, as one of `0-639`, `640-1023`, `1024-1439` or `1440+`.
+- `TelemetryDeck.UserPreference.colorScheme` (String): `Dark` or `Light`.
+- `TelemetryDeck.Accessibility.isReduceMotionEnabled` (Bool): Whether the visitor asked for less motion.
+- `TelemetryDeck.RunContext.language` (String): The `lang` attribute of the page, e.g. `en`. Not sent if the page has none.
+- `TelemetryDeck.Web.App.displayMode` (String): `standalone` for an installed web app, `browser` in all other cases.
+- `TelemetryDeck.Web.Navigation.type` (String): How the visitor came to the page: `navigate`, `reload`, `back_forward` or `prerender`.
+
+The user agent string of current browsers contains fixed values for the system version and the device model. Chromium browsers (Chrome, Edge and others) on HTTPS pages can give the real values to the Web SDK. When the Web SDK sends them, the server uses them for these parameters and does not use the user agent string:
+
+- `TelemetryDeck.Device.systemVersion`, `TelemetryDeck.Device.systemMajorVersion`, `TelemetryDeck.Device.systemMajorMinorVersion` (String): The real version of the operating system. For Windows the value is `10` or `11`.
+- `TelemetryDeck.Device.modelName` (String): The real device model, e.g. `Pixel 9`.
+- `TelemetryDeck.Device.architecture` (String): The architecture of the device, e.g. `arm64` or `x86_64`.
+
+The old names `systemVersion`, `majorSystemVersion`, `majorMinorSystemVersion` and `modelName` always hold the values from the user agent string.
+
+An iPad usually sends the user agent string of a Mac. The Web SDK finds the touch screen of such an iPad and sends `tablet` as `TelemetryDeck.Device.formFactor`.
+
 #### URL Data
 
 - `url` (String): The URL of the page without query string and fragment, e.g. `https://example.com/about`.
