@@ -23,7 +23,7 @@ Following you can find an example of the application of Absolute and Relative In
 {
     "intervals": [
         "2012-01-01T00:00:00.000/2012-01-03T00:00:00.000",
-    "2012-02-01T00:00:00.000/2012-02-03T00:00:00.000"
+        "2012-02-01T00:00:00.000/2012-02-03T00:00:00.000"
     ]
 }
 ```
