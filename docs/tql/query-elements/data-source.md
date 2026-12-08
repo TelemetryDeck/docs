@@ -13,6 +13,7 @@ The data source to query. It is not required to set a dataSource in the UI. By d
 
 Following you can find information regarding the different Data Sources available and examples of their application.
 
+<!-- Start_Element -->   
 **Name**: Namespaces and `com.telemetrydeck.all`
 
 **Explanation**: There are potentially three different values for dataSource in a query:
@@ -30,7 +31,9 @@ Following you can find information regarding the different Data Sources availabl
 ```
 
 **Property Reference**
-
+<!-- Start_Property -->
 **Property**: `dataSource`</br>
-**Description**: in the UI the dataSource always defaults to the respective namespace at query time, which always works. Only when using the Query API (vai terminal or MCP) a dataSource has to be defined - your namespace should be applied in that case.</br>
+**Description**: in the UI the dataSource always defaults to the respective namespace at query time, which always works. Only when using the Query API (via terminal or MCP) a dataSource has to be defined - your namespace should be applied in that case.</br>
 **Required**: false
+<!-- End_Property -->  
+<!-- End_Element -->  

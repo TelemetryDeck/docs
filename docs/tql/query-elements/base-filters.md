@@ -13,6 +13,7 @@ Base Filters specify default filters to be attached to a query before executing 
 
 Following you can find information regarding the different Base Filters available and examples of their application.
 
+<!-- Start_Element -->   
 **Name**: `thisOrganization`
 
 **Explanation**: A filter for all apps of the executing user's organization, i.e. not only the data of the current app is considered. This is the default value.
@@ -26,13 +27,16 @@ Following you can find information regarding the different Base Filters availabl
 ```
 
 **Property Reference**
-
+<!-- Start_Property -->
 **Property**: `baseFilters`</br>
 **Description**: baseFilters applied to a query, defaults to 'thisOrganization'.</br>
 **Required**: false
+<!-- End_Property -->  
+<!-- End_Element -->  
 
 ---
 
+<!-- Start_Element -->   
 **Name**: `thisApp`
 
 **Explanation**: A filter for a specific app the insight lives in. If the query does not belong to a dashboard of an app, this value requires the query's appID property to be set.
@@ -47,11 +51,15 @@ Following you can find information regarding the different Base Filters availabl
 ```
 
 **Property Reference**
-
+<!-- Start_Property -->
 **Property**: `baseFilters`</br>
 **Description**: baseFilters applied to a query, defaults to 'thisOrganization'. Can be changed to 'thisApp' to only use data of a specific app.</br>
 **Required**: false
+<!-- End_Property -->  
 
+<!-- Start_Property -->
 **Property**: `appID`</br>
 **Description**: appID of the app the data shall be used from (can be found under 'Setup' in the UI). The property is only available if baseFilters is 'thisApp'.</br>
 **Required**: false
+<!-- End_Property -->  
+<!-- End_Element -->  
