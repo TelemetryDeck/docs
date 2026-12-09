@@ -12,14 +12,14 @@ Expressions are used in various places in the native query language, including v
 ## Specifics & Examples
 
 Following you can find information regarding different Expressions available and examples of their application.
-
+<!-- Start_Element -->   
 **Name**: Supported operators
 
 **Explanation**: The example shows how the ratio of events per user can be caluclated.
 
 The following operators are supported:
 
-- Unary NOT and Minus: !, -
+- Unary NOT and Minus: `!, -`
 - Binary power op: `^`
 - Binary multiplicative: `*, /, %`
 - Binary additive: `+, -`
@@ -33,9 +33,11 @@ The following operators are supported:
     "expression": "(_eventCount / _userCount)"
 }
 ```
+<!-- End_Element -->  
 
 ---
 
+<!-- Start_Element -->   
 **Name**: General functions
 
 **Explanation**: The example of an expression shows how the accumulated activity duration of users is calculated.
@@ -44,7 +46,7 @@ The `totalSessionsCount` of the respective default parameter includes the curren
 
 Following an overview of General Functions:
 
-- `cast`: cast(expr,LONG or DOUBLE or STRING or ARRAY, or ARRAY or ARRAY) returns expr with specified type. exception can be thrown. Scalar types may be cast to array types and will take the form of a single element list (null will still be null).
+- `cast`: cast(expr,LONG or DOUBLE or STRING or ARRAY<LONG>, or ARRAY<DOUBLE> or ARRAY<STRING>) returns expr with specified type. exception can be thrown. Scalar types may be cast to array types and will take the form of a single element list (null will still be null).
 - `coalesce`: coalesce(exprs) returns the first non-null expression, or null if all expressions are null.
 - `if`: if(predicate,then,else) returns 'then' if 'predicate' evaluates to a positive number, otherwise it returns 'else'.
 - `nvl`: nvl(expr,expr-for-null) returns 'expr-for-null' if 'expr' is null.
@@ -62,9 +64,11 @@ Following an overview of General Functions:
     "expression": "(cast(\"TelemetryDeck.Retention.totalSessionsCount\", 'DOUBLE')-1) * cast(\"TelemetryDeck.Retention.averageSessionSeconds\", 'DOUBLE')"
 }
 ```
+<!-- End_Element -->  
 
 ---
 
+<!-- Start_Element -->   
 **Name**: String Functions
 
 **Explanation**: There are several String Functions which can be used in expressions. The example returns the length of inputs submitted via 'inputField'
@@ -103,3 +107,4 @@ Following an overview of String Functions:
     "expression": "strlen(\"inputField\")"
 }
 ```
+<!-- End_Element -->  

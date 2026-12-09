@@ -13,6 +13,7 @@ DimensionSpecs define how dimension values get transformed prior to aggregation.
 
 Following you can find information regarding different Dimension Specs available and examples of their application.
 
+<!-- Start_Element -->   
 **Name**: `Default DimensionSpec`
 
 **Explanation**: The default DimensionSpec returns dimension values as is and optionally renames the dimension.
@@ -31,27 +32,34 @@ Following you can find information regarding different Dimension Specs available
 ```
 
 **Property Reference**
-
+<!-- Start_Property -->
 **Property**: `dimension`</br>
 **Description**: name of input column as is from dataset or virtual column name.</br>
 **Required**: true
+<!-- End_Property -->  
 
+<!-- Start_Property -->  
 **Property**: `outputName`</br>
 **Description**: the output name to be used for the dimension.</br>
 **Required**: true
+<!-- End_Property -->  
 
+<!-- Start_Property -->  
 **Property**: `type`</br>
 **Description**: must be ‘default’.</br>
 **Required**: true
+<!-- End_Property -->  
 
-**Property**: `outputType`
-
-**Description**: can be ‘STRING’, ‘LONG’ or ‘FLOAT’. Defaults to ‘STRING’ if not specified, so depending on the case you might have to include the type of the column when specifiying a DimensionSpec on a numeric column.
-
+<!-- Start_Property -->  
+**Property**: `outputType`</br>
+**Description**: can be ‘STRING’, ‘LONG’ or ‘FLOAT’. Defaults to ‘STRING’ if not specified, so depending on the case you might have to include the type of the column when specifiying a DimensionSpec on a numeric column.</br>
 **Required**: false
+<!-- End_Property -->  
+<!-- End_Element -->  
 
 ---
 
+<!-- Start_Element -->   
 **Name**: `Extraction DimensionSpec`
 
 **Explanation**: If an extraction function is set, it returns dimension values transformed using the given extraction function.
@@ -94,23 +102,33 @@ In the example the values 1-12 of the parameter ‘TelemetryDeck.Calendar.monthO
 ```
 
 **Property Reference**
-
+<!-- Start_Property -->
 **Property**: `dimension`</br>
 **Description**: name of input column as is from dataset or virtual column name.</br>
 **Required**: true
+<!-- End_Property -->  
 
+<!-- Start_Property -->  
 **Property**: `outputName`</br>
 **Description**: the output name to be used for the dimension.</br>
 **Required**: true
+<!-- End_Property -->  
 
+<!-- Start_Property -->  
 **Property**: `type`</br>
 **Description**: must be ‘extraction’.</br>
 **Required**: true
+<!-- End_Property -->  
 
+<!-- Start_Property -->  
 **Property**: `outputType`</br>
 **Description**: can be ‘STRING’, ‘LONG’ or ‘FLOAT’. Defaults to ‘STRING’ if not specified, so depending on the case you might have to include the type of the column when specifiying a DimensionSpec on a numeric column.</br>
 **Required**: false
+<!-- End_Property -->  
 
+<!-- Start_Property -->  
 **Property**: `extractionFn`</br>
 **Description**: specification of the Extraction Function to be applied.</br>
 **Required**: true
+<!-- End_Property -->  
+<!-- End_Element -->  
