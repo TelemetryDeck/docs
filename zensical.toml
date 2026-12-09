@@ -168,7 +168,6 @@ nav = [
             { "Graphical Display" = "tql/query-elements/graphical-display.md" },
             { "Post-Aggregators" = "tql/query-elements/post-aggregators.md" },
             { "Time Intervals" = "tql/query-elements/time-intervals.md" },
-            { "Relative Intervals" = "tql/query-elements/relative-intervals.md" },
             { "Value Formatter" = "tql/query-elements/value-formatter.md" },
             { "Virtual Columns" = "tql/query-elements/virtual-columns.md" },
         ] },
