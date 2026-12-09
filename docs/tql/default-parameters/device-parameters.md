@@ -66,3 +66,11 @@ Device Parameters provide information about the device running the application, 
 **Name**: `TelemetryDeck.Device.brand`</br>
 **Type**: String</br>
 **Description**: The brand of the device.
+
+**Name**: `TelemetryDeck.Device.formFactor`</br>
+**Type**: String</br>
+**Description**: One of phone, tablet, desktop or unknown. Web events only.
+
+**Name**: `TelemetryDeck.Device.isTouchCapable`</br>
+**Type**: Bool</br>
+**Description**: Information whether the device has a touch screen. Web events only.

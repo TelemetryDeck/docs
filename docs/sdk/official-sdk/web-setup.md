@@ -87,6 +87,8 @@ You don't need to update your privacy policy, [but we recommend you do it anyway
 
 The TelemetryDeck Web SDK automatically sends two events per page per user to TelemetryDeck: `pageview` and `TelemetryDeck.Web.pageLeave`. 
 
+Most of the values below are also stored with a namespaced name, for example `TelemetryDeck.Web.Browser.name` for `browser`. See [Namespaced Names](../../ingest/default-parameters.md#namespaced-names) for the full list.
+
 ### `pageview`
 
 `pageview` events are fired when a page first loads and automatically contain the following data, although various data points may be missing depending on the user's browser, privacy settings or network connection, or they might be not applicable.

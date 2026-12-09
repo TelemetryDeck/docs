@@ -10,29 +10,34 @@ tags:
 Web analytics have their own sets of parameters that are usually determined by the web ingest api when you send events from the Web SDK. However, you can send these with any SDK and they will show up in the web analytics dashboard.
 By default the web SDK will send events of type pageView.
 
-Following are parameters including the URL and information extracted from the URL. These parameters are currently not namespaced. Expect this to change in the future.
+Following are parameters including the URL and information extracted from the URL. Each parameter has an old name without a namespace. Most parameters also have a namespaced name. The server sends both names with every web event. Use the namespaced names for new insights. See [Namespaced Names](../../ingest/default-parameters.md#namespaced-names) for the differences between the old and the new values.
 
 ## Parameters
 
 **Name**: `url`</br>
 **Type**: String</br>
-**Description**: The URL of the page, e.g. [https://example.com/about](https://example.com/about).
+**Description**: The URL of the page, e.g. [https://example.com/about](https://example.com/about).</br>
+**Namespaced name**: `TelemetryDeck.Web.Page.url`
 
 **Name**: `host`</br>
 **Type**: String</br>
-**Description**: The host portion of the URL, e.g. example.com.
+**Description**: The host portion of the URL, e.g. example.com.</br>
+**Namespaced name**: `TelemetryDeck.Web.Page.host`
 
 **Name**: `path`</br>
 **Type**: String</br>
-**Description**: The path portion of the URL, e.g. /about or /blog/my-post.
+**Description**: The path portion of the URL, e.g. /about or /blog/my-post.</br>
+**Namespaced name**: `TelemetryDeck.Web.Page.path`
 
 **Name**: `scheme`</br>
 **Type**: String</br>
-**Description**: The scheme portion of the URL, e.g. https.
+**Description**: The scheme portion of the URL, e.g. https.</br>
+**Namespaced name**: `TelemetryDeck.Web.Page.scheme`
 
-**Name**: `referer`</br>
+**Name**: `referrer`</br>
 **Type**: String</br>
-**Description**: The referrer of the page, e.g. [https://example.com](https://example.com/).
+**Description**: The referrer of the page, e.g. [https://example.com](https://example.com/).</br>
+**Namespaced name**: `TelemetryDeck.Web.Referrer.url`
 
 **Name**: `TelemetryDeck.Navigation.identifier`</br>
 **Type**: String</br>
@@ -40,7 +45,8 @@ Following are parameters including the URL and information extracted from the UR
 
 **Name**: `combinedSource`</br>
 **Type**: String</br>
-**Description**: The value of either ref, source, utm_source or src in that order of preference.
+**Description**: The value of either ref, source, utm_source or src in that order of preference.</br>
+**Namespaced name**: `TelemetryDeck.Web.Campaign.source`
 
 **Name**: `ref`</br>
 **Type**: String</br>
@@ -60,24 +66,30 @@ Following are parameters including the URL and information extracted from the UR
 
 **Name**: `utm_medium`</br>
 **Type**: String</br>
-**Description**: The Urchin Tracking Module – Medium.
+**Description**: The Urchin Tracking Module – Medium.</br>
+**Namespaced name**: `TelemetryDeck.Web.Campaign.medium`
 
 **Name**: `utm_campaign`</br>
 **Type**: String</br>
-**Description**: The Urchin Tracking Module – Campaign.
+**Description**: The Urchin Tracking Module – Campaign.</br>
+**Namespaced name**: `TelemetryDeck.Web.Campaign.name`
 
 **Name**: `utm_term`</br>
 **Type**: String</br>
-**Description**: The Urchin Tracking Module – Term.
+**Description**: The Urchin Tracking Module – Term.</br>
+**Namespaced name**: `TelemetryDeck.Web.Campaign.term`
 
 **Name**: `utm_content`</br>
 **Type**: String</br>
-**Description**: The Urchin Tracking Module – Content.
+**Description**: The Urchin Tracking Module – Content.</br>
+**Namespaced name**: `TelemetryDeck.Web.Campaign.content`
 
 **Name**: `MSCLKID`</br>
 **Type**: String</br>
-**Description**: The Microsoft Click ID.
+**Description**: The Microsoft Click ID.</br>
+**Namespaced name**: `TelemetryDeck.Web.Campaign.microsoftClickID`
 
 **Name**: `GCLID`</br>
 **Type**: String</br>
-**Description**: The Google Click Identifier.
+**Description**: The Google Click Identifier.</br>
+**Namespaced name**: `TelemetryDeck.Web.Campaign.googleClickID`
