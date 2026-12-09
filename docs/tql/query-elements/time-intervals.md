@@ -30,7 +30,7 @@ Following you can find an example of the application of Absolute and Relative In
 
 **Property Reference**
 <!-- Start_Property -->
-**Property**: intervals</br>
+**Property**: `intervals`</br>
 **Description**: A list of strings defining the start and end of one or more time intervals. The start of each interval is inclusive, while the end is exclusive. Therefore, in this example, the dates January 3, 2012, and February 3, 2012, are not included in their respective intervals.</br>
 **Required**: true
 <!-- End_Property -->  
@@ -84,7 +84,7 @@ Following you can find an example of the application of Absolute and Relative In
 <!-- End_Property -->  
 
 <!-- Start_Property -->
-**Property**: `component`
+**Property**: `component`</br>
 **Description**: The time unit, can be 'hour', 'day', 'week', 'month', 'quarter' and 'year'.</br>
 **Required**: true
 <!-- End_Property -->  
