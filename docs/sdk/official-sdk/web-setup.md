@@ -167,11 +167,14 @@ This means that the Web SDK will recognize recurring users on the same day on th
 
 ## What's new in 3.0
 
-Web SDK 3.0, released on September 23, 2026, introduced these changes. If you use the Web SDK without pointing it at a custom API, none of these should be breaking changes:
+Web SDK 3.0,will ontroduce these changes:
 
+- Page Leave events: The new SDK sends page leave events that tell you how long a visitor remained on a page and how far down they scrolled.
 - We updated the format that web events are sent to a more simplified format
 - We are sending these new events to the new Web v3 API
 - Events no longer contain the `telemetryClientVersion` property. Instead, the property is now named `TelemetryDeck.SDK.nameAndVersion`
+
+We're hoping to release that version in beta soon!
 
 ## What to do next
 
