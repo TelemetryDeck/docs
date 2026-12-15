@@ -1,7 +1,7 @@
 ---
 title: Reserved Parameters
 tags:
-- reserverd parameters
+- reserved parameters
 ---
 
 ## Introduction
