@@ -34,6 +34,8 @@ public protocol EventProcessor: Sendable {
 
 Only `process` is required. The `start` and `stop` methods have default no-op implementations.
 
+The examples on this page assume your target has **Approachable Concurrency** turned on, the default for new Xcode 26 projects. Without it, write the `next` parameter as `nonisolated(nonsending) @Sendable (EventInput, EventContext) async throws -> Event`, otherwise your processor won't conform to the protocol.
+
 ## A minimal processor
 
 Here's a processor that adds the current A/B test variant to every event:
@@ -60,6 +62,7 @@ Key points:
 - Mutate `input` to change the event name, parameters, or float value.
 - Always call `next(input, context)` to pass the event down the pipeline — unless you want to drop it.
 - Input parameters override context parameters when keys collide.
+- If your processor has mutable state, make it an actor.
 
 ## Registering your processor
 
@@ -76,6 +79,8 @@ try await TelemetryDeck.initialize(
     ]
 )
 ```
+
+`defaultProcessors()` is synchronous, so ideally build the list off the main actor, for example inside `Task { @concurrent in ... }`.
 
 Your processor runs after all default processors. To insert it at a specific position, build the array manually:
 
@@ -186,7 +191,7 @@ actor WatchdogProcessor: EventProcessor {
 
     func reportAnomaly(_ description: String) async {
         await emitter?.send(EventInput(
-            name: "Watchdog.anomalyDetected",
+            "Watchdog.anomalyDetected",
             parameters: ["description": description]
         ))
     }
@@ -222,21 +227,20 @@ try await TelemetryDeck.initialize(
 
 ## Testing with SpyEventTransmitter
 
-The SDK provides `SpyEventTransmitter` and `InMemoryEventCache` for testing. Inject them to capture events without hitting the network:
+The SDK provides `SpyEventTransmitter` and `InMemoryEventCache` for testing. The spy never sends anything, so processed events stay in the cache where you can inspect them:
 
 ```swift
-let spy = SpyEventTransmitter()
+let cache = InMemoryEventCache()
 
 try await TelemetryDeck.initialize(
     configuration: config,
     processors: [MyProcessor()],
-    cache: InMemoryEventCache(),
-    transmitter: spy
+    cache: cache,
+    transmitter: SpyEventTransmitter()
 )
 
 await TelemetryDeck.event("test.event")
-await TelemetryDeck.flush()
 
-let transmitted = await spy.transmittedEvents
-assert(transmitted.contains { $0.type == "test.event" })
+let events = await cache.pop()
+assert(events.contains { $0.type == "test.event" })
 ```

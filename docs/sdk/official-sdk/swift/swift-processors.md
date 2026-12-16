@@ -27,7 +27,7 @@ graph TD
     J --> K[Locale]
     K --> L[Calendar]
     L --> M[Accessibility]
-    M --> N[TrialConversion]
+    M --> N[Display]
     N --> O[Finalizer]
     O --> P[Event Cache]
     P --> Q[HTTP Transmitter]
@@ -87,7 +87,7 @@ Manages session lifecycle and retention metrics. It:
 | `TelemetryDeck.Retention.totalSessionsCount` | Int | Total sessions across all app launches |
 | `TelemetryDeck.Retention.distinctDaysUsed` | Int | Unique calendar days the app was used |
 | `TelemetryDeck.Retention.distinctDaysUsedLastMonth` | Int | Unique days used in the last 30 days |
-| `TelemetryDeck.Retention.averageSessionSeconds` | Int | Average session length (-1 if only one session) |
+| `TelemetryDeck.Retention.averageSessionSeconds` | Int | Average session length (if ≥2 sessions) |
 | `TelemetryDeck.Retention.previousSessionSeconds` | Int | Length of the previous session (if ≥2 sessions) |
 | `TelemetryDeck.Acquisition.firstSessionDate` | String | ISO 8601 date of first session |
 | `TelemetryDeck.Acquisition.isNewInstall` | Bool | `true` only on the first event of the first session |
@@ -123,9 +123,11 @@ Adds app and SDK version information:
 | `TelemetryDeck.AppInfo.version` | `2.1.0` |
 | `TelemetryDeck.AppInfo.buildNumber` | `42` |
 | `TelemetryDeck.AppInfo.versionAndBuildNumber` | `2.1.0 (build 42)` |
+| `TelemetryDeck.AppInfo.bundleIdentifier` | `com.example.MyApp` |
 | `TelemetryDeck.SDK.name` | `SwiftSDK` |
 | `TelemetryDeck.SDK.version` | `3.0.0` |
 | `TelemetryDeck.SDK.nameAndVersion` | `SwiftSDK 3.0.0` |
+| `TelemetryDeck.RunContext.extensionIdentifier` | `com.apple.widgetkit-extension` (app extensions only) |
 
 ### LocaleProcessor
 
@@ -164,16 +166,28 @@ Captures accessibility settings and display properties. Results are cached for 1
 | `TelemetryDeck.Accessibility.preferredContentSizeCategory` | `L` |
 | `TelemetryDeck.UserPreference.colorScheme` | `Dark` |
 | `TelemetryDeck.UserPreference.layoutDirection` | `leftToRight` |
+| `TelemetryDeck.Device.orientation` | `Portrait` |
+| `TelemetryDeck.Device.screenScaleFactor` | `3.0` |
+
+### DisplayProcessor
+
+Adds the size of the primary screen and of all connected screens, in pixels.
+
+| Parameter | Example |
+|---|---|
+| `TelemetryDeck.Device.Screens.Primary.width` | `1290` |
+| `TelemetryDeck.Device.Screens.Primary.height` | `2796` |
+| `TelemetryDeck.Device.Screens.Primary.resolution` | `1290,2796` |
+| `TelemetryDeck.Device.Screens.All.width` | `[1290]` |
+| `TelemetryDeck.Device.Screens.All.height` | `[2796]` |
+| `TelemetryDeck.Device.Screens.All.resolution` | `["1290,2796"]` |
+| `TelemetryDeck.Device.Screens.All.count` | `1` |
 | `TelemetryDeck.Device.screenResolutionWidth` | `430.0` |
 | `TelemetryDeck.Device.screenResolutionHeight` | `932.0` |
 
-### TrialConversionProcessor
-
-Available on iOS 15, macCatalyst 15, macOS 12, tvOS 15, and watchOS 8. Monitors StoreKit `Transaction.updates` in the background and automatically fires `TelemetryDeck.Purchase.convertedFromTrial` when a user transitions from a free trial to a paid subscription. No setup required — it runs silently.
-
 ## Event caching and transmission
 
-After processing, events land in a persistent cache (up to 10,000 events). The transmitter sends batched events every 10 seconds to `{apiBaseURL}/v2/namespace/{namespace}/`.
+After processing, events land in a persistent cache (up to 10,000 events). The transmitter sends batched events every 10 seconds to `{apiBaseURL}/v3/{namespace}/`.
 
 If transmission fails, the SDK retries with exponential backoff (doubling the interval, capped at 5 minutes). Events that receive permanent HTTP errors (400, 401, 403, 404, 413, 422, 501, 505) are dropped immediately.
 

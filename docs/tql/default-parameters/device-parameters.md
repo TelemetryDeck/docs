@@ -93,3 +93,45 @@ Device Parameters provide information about the device running the application, 
 **Type**: String</br>
 **Description**: The brand of the device (by default included in Kotlin SDK / not included in Swift SDK etc.).
 <!-- End_Parameter -->  
+
+<!-- Start_Parameter -->  
+**Name**: `TelemetryDeck.Device.Screens.Primary.width`</br>
+**Type**: Int</br>
+**Description**: The width of the primary screen in pixels.
+<!-- End_Parameter -->  
+
+<!-- Start_Parameter -->  
+**Name**: `TelemetryDeck.Device.Screens.Primary.height`</br>
+**Type**: Int</br>
+**Description**: The height of the primary screen in pixels.
+<!-- End_Parameter -->  
+
+<!-- Start_Parameter -->  
+**Name**: `TelemetryDeck.Device.Screens.Primary.resolution`</br>
+**Type**: String</br>
+**Description**: The width and height of the primary screen in pixels, e.g. `1290,2796`.
+<!-- End_Parameter -->  
+
+<!-- Start_Parameter -->  
+**Name**: `TelemetryDeck.Device.Screens.All.width`</br>
+**Type**: Array of Int</br>
+**Description**: The widths of all connected screens in pixels.
+<!-- End_Parameter -->  
+
+<!-- Start_Parameter -->  
+**Name**: `TelemetryDeck.Device.Screens.All.height`</br>
+**Type**: Array of Int</br>
+**Description**: The heights of all connected screens in pixels.
+<!-- End_Parameter -->  
+
+<!-- Start_Parameter -->  
+**Name**: `TelemetryDeck.Device.Screens.All.resolution`</br>
+**Type**: Array of String</br>
+**Description**: The resolutions of all connected screens, in the same format as `Primary.resolution`.
+<!-- End_Parameter -->  
+
+<!-- Start_Parameter -->  
+**Name**: `TelemetryDeck.Device.Screens.All.count`</br>
+**Type**: Int</br>
+**Description**: The number of connected screens.
+<!-- End_Parameter -->  

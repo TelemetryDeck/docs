@@ -6,7 +6,7 @@ tags:
   - migration
 testedOn: SwiftSDK 3.0.0
 description: What changed in TelemetryDeck SwiftSDK 3.0 and how to update your code.
-lead: SwiftSDK 3.0 replaces providers with processors, requires a namespace, and makes the API async. Here's how to migrate.
+lead: SwiftSDK 3.0 replaces signal enrichers with processors, requires a namespace, and makes the API async. Here's how to migrate.
 order: 200
 ---
 
@@ -83,25 +83,24 @@ The `signal` function is deprecated. Replace it with `event`:
 
 ### Event methods are async
 
-All event-sending methods now require `await`:
+Event-sending methods are now `async`:
 
 ```swift
 await TelemetryDeck.event("myEvent")
 await TelemetryDeck.navigationPathChanged(from: "home", to: "settings")
 await TelemetryDeck.errorOccurred(id: "ParseError")
-await TelemetryDeck.purchaseCompleted(transaction: transaction)
 await TelemetryDeck.setUserIdentifier("user@example.com")
 ```
 
-In SwiftUI view bodies and `@MainActor` contexts, wrap calls in a `Task`:
+`event()` also has a non-async version for synchronous code like button actions. It sends the event in the background:
 
 ```swift
 Button("Tap") {
-    Task {
-        await TelemetryDeck.event("buttonTapped")
-    }
+    TelemetryDeck.event("buttonTapped")
 }
 ```
+
+For the other methods, wrap the call in a `Task`.
 
 ### Configuration properties moved to initialize parameters
 
@@ -129,9 +128,11 @@ Properties that were set on `TelemetryDeck.Config` in V2 are now parameters of t
     )
     ```
 
+`sendNewSessionBeganSignal` is now `sendSessionStartedEvent`. `defaultParameters` is a fixed value set at startup instead of a closure. For values that change while the app runs, use a [custom processor](swift-custom-processors.md).
+
 ### Typed parameters
 
-Parameters are no longer `[String: String]`. The new `EventParameters` type accepts `String`, `Bool`, `Int`, `Double`, `UUID`, and `Date` values:
+Parameters are no longer `[String: String]`. The new `EventParameters` type accepts `String`, `Bool`, `Int`, `Double`, `UUID`, and `Date` values, as well as arrays of these:
 
 === "Before (V2)"
 
@@ -151,7 +152,7 @@ Parameters are no longer `[String: String]`. The new `EventParameters` type acce
     ])
     ```
 
-The old `[String: String]` overloads still compile but are deprecated.
+The deprecated `signal()` still accepts `[String: String]`. To pass an existing `[String: String]` dictionary to `event()`, wrap it in `EventParameters(dictionary)`.
 
 ### Duration methods renamed
 
@@ -185,6 +186,27 @@ The old `[String: String]` overloads still compile but are deprecated.
     await TelemetryDeck.setUserIdentifier("user@example.com")
     ```
 
+### Purchases no longer take a StoreKit transaction
+
+The purchase presets now take the product details directly. The SDK also no longer detects trial conversions on its own, so call `freeTrialStarted` and `convertedFromTrial` yourself.
+
+=== "Before (V2)"
+
+    ```swift
+    TelemetryDeck.purchaseCompleted(transaction: transaction)
+    ```
+
+=== "After (V3)"
+
+    ```swift
+    await TelemetryDeck.purchaseCompleted(
+        productID: product.id,
+        type: .subscription,
+        price: product.price,
+        currencyCode: product.priceFormatStyle.currencyCode
+    )
+    ```
+
 ## Removed APIs
 
 | Removed | Replacement |
@@ -192,14 +214,21 @@ The old `[String: String]` overloads still compile but are deprecated.
 | `TelemetryManager.shared` | Use static methods on `TelemetryDeck` |
 | `TelemetryClient` (typealias) | `TelemetryDeck` |
 | `TelemetryManagerConfiguration` | `TelemetryDeck.Config` or `initialize(appID:namespace:...)` |
-| `Provider` protocol | `EventProcessor` protocol |
+| `SignalEnricher` protocol, `metadataEnrichers` | `EventProcessor` protocol |
 | `configuration.telemetryAllowDebugBuilds` | `testMode` parameter in `initialize` |
+| `configuration.analyticsDisabled` | `setAnalyticsDisabled(_:)` |
+| `configuration.logHandler` | `logger` parameter in `initialize(configuration:...)` |
+| `configuration.urlSession` | `DefaultEventTransmitter(urlSession:)` |
+| `requestImmediateSync()` | `flush()` |
+| `generateNewSession()` | `newSession()` |
+| `TelemetryClient` library (Objective-C) | None |
+| CocoaPods | Swift Package Manager |
 
-## Providers → Processors
+## Enrichers → Processors
 
-The V2 provider system (`register`, `stop`, `enrich`, `transform`) is replaced by the `EventProcessor` protocol. The new model is a middleware chain where each processor calls `next` to pass control downstream.
+The V2 `SignalEnricher` protocol (set via `metadataEnrichers`) is replaced by the `EventProcessor` protocol. The new model is a middleware chain where each processor calls `next` to pass control downstream.
 
-If you wrote custom providers, see [Writing Custom Processors](swift-custom-processors) for the new approach.
+If you wrote custom enrichers, see [Writing Custom Processors](swift-custom-processors.md) for the new approach.
 
 ## Data migration
 
@@ -207,4 +236,4 @@ The SDK includes an automatic `V2DataMigrator` that converts V2 session data (st
 
 ## Payload format
 
-Event payloads are now typed JSON. Values are sent as native `bool`, `int`, `double`, or `string`. V2 sent everything as strings. If you have server-side code parsing payloads, update it to handle typed values.
+Event payloads are now typed JSON. Values are sent as native `bool`, `int`, `double`, `string`, or arrays of these. V2 sent everything as strings. If you have server-side code parsing payloads, update it to handle typed values.

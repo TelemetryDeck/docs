@@ -47,6 +47,8 @@ If you want to update to the next major version of a package, you can do this by
 
 For example, if you have a package that is currently at version `1.2.3`, and you want to update to version `2.0.0`, you can change the version requirement in the Xcode project to `2.0.0`. This will tell the Swift Package Manager to download the newest version of the package that is greater than `2.0.0`, but less than `3.0.0`. When a `2.0.1` comes out, you can update to that version by following the steps above.
 
+Updating the TelemetryDeck Swift SDK from 2.x to 3.x? See the [V3 Migration Guide](../official-sdk/swift/swift-migration-v3.md) for the code changes you'll need.
+
 ## Troubleshooting Issues with Xcode and Swift Packages
 
 Sometimes Xcode's package cache gets confused. This will usually result in weird build errors that can't really be explained. Here are two things that might help:

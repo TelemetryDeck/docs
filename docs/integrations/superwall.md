@@ -41,7 +41,7 @@ class SuperwallService: SuperwallDelegate {
         Task {
             await TelemetryDeck.event(
                 eventInfo.event.description,
-                parameters: stringifiedParams
+                parameters: EventParameters(stringifiedParams)
             )
         }
     }
