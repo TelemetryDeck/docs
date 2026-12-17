@@ -15,7 +15,7 @@ The Kotlin SDK for TelemetryDeck is available from Maven Central at the followin
 ```kotlin
 // `app/build.gradle.kts`
 dependencies {
-    implementation("com.telemetrydeck:kotlin-sdk:7.4.0")
+    implementation("com.telemetrydeck:kotlin-sdk:7.4.1")
 }
 ```
 
