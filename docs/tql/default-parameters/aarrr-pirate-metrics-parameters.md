@@ -51,7 +51,7 @@ TelemetryDeck provides its customers with standard dashboards regarding activati
 <!-- Start_Parameter -->  
 **Name**: `TelemetryDeck.Calendar.quarterOfYear`</br>
 **Type**: String</br>
-**Description**: The the quarter-of-year (1…4). For API 26 and earlier, it’s the number of the month divided by 3.
+**Description**: The quarter-of-year (1…4).
 <!-- End_Parameter -->  
 
 <!-- Start_Parameter -->  

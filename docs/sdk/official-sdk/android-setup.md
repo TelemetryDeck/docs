@@ -15,7 +15,7 @@ The Kotlin SDK for TelemetryDeck is available from Maven Central at the followin
 ```kotlin
 // `app/build.gradle.kts`
 dependencies {
-    implementation("com.telemetrydeck:kotlin-sdk:6.0.1")
+    implementation("com.telemetrydeck:kotlin-sdk:7.4.0")
 }
 ```
 
@@ -27,7 +27,6 @@ Sending events requires access to the internet so the following permission shoul
 <uses-permission android:name="android.permission.INTERNET" />
 ```
 
-## Your TelemetryDeck App ID
 
 A quick way to start is by adding your App ID to the `application` section of the app's `AndroidManifest.xml`:
 
@@ -38,8 +37,15 @@ A quick way to start is by adding your App ID to the `application` section of th
     <meta-data android:name="com.telemetrydeck.appID"
         android:value="XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX" />
 
+    <meta-data android:name="com.telemetrydeck.namespace"
+        android:value="YOUR-NAMESPACE" />
+
 </application>
 ```
+
+!!! note "You need your App ID and namespace"
+
+    Both values are available in the [TelemetryDeck Dashboard](https://dashboard.telemetrydeck.com) under your app's settings.
 
 And that's it! Your app is now ready to use TelemetryDeck. Hit the build button to check if everything is working – if not, check out the troubleshooting section below.
 
@@ -92,6 +98,8 @@ You can also add a user identifier and parameters to your events:
 TelemetryDeck.signal("pizzaOrderConfirmed", myUser.emailAddress, mapOf("pizzaType" to "hawaii"))
 ```
 
+Parameter values don't have to be strings – numbers, booleans and dates work too.
+
 !!! info "About Signal Data"
 
     A user identifier is any string that uniquely identifies a user of your application. 
@@ -99,6 +107,18 @@ TelemetryDeck.signal("pizzaOrderConfirmed", myUser.emailAddress, mapOf("pizzaTyp
     The payload is a map of parameters to be sent with the signal. We'll automatically send information 
     about the user's device, system version, and app version with each signal, but you can add custom parameters 
     either with each call or by using [enrich providers](https://github.com/TelemetryDeck/KotlinSDK#custom-telemetry).
+
+### Heartbeat events
+
+To measure active usage, the SDK can send a heartbeat event for every minute your app is in the foreground:
+
+```kotlin
+import com.telemetrydeck.sdk.HeartbeatFrequency
+
+TelemetryDeck.startHeartbeatEvents(HeartbeatFrequency.MINUTE)
+```
+
+Call `TelemetryDeck.stopHeartbeatEvents()` to stop them again.
 
 For more advanced configuration options, programmatic usage and information about signals, parameters and all other aspects of the SDK, check out the [README file](https://github.com/TelemetryDeck/KotlinSDK?tab=readme-ov-file#programmatic-usage).
 
@@ -108,7 +128,9 @@ For more advanced configuration options, programmatic usage and information abou
 
 ## SDK requirements
 
-The TelemetryDeck SDK requires Android SDK 21 or later. For a complete list of requirements, see the [Requirements section](https://github.com/TelemetryDeck/KotlinSDK?tab=readme-ov-file#requirements) of the README.
+The TelemetryDeck SDK requires Android SDK 23 or later, Kotlin 2.3 and Android Gradle Plugin 9. For a complete list of requirements, see the [Requirements section](https://github.com/TelemetryDeck/KotlinSDK?tab=readme-ov-file#requirements) of the README.
+
+Upgrading from an older version? Check the [changelog](https://github.com/TelemetryDeck/KotlinSDK/blob/main/CHANGELOG.md) for breaking changes.
 
 ## What to do next
 
