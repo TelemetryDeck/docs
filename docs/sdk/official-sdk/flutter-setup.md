@@ -13,6 +13,8 @@ tags:
 
 - You'll need a TelemetryDeck account. [Sign up for free](https://dashboard.telemetrydeck.com/register?source=fluttersdk) if you don't have one yet.
 - You'll need a TelemetryDeck App ID. [Create a new app](https://dashboard.telemetrydeck.com/apps/create) if you don't have one yet.
+- You'll need your organization's [namespace](../../articles/namespaces.md). You can find it in the [TelemetryDeck Dashboard](https://dashboard.telemetrydeck.com).
+- You'll need Flutter 3.47 or later. The SDK supports iOS 15, macOS 12 and Android API 24 and up. On Android, your app needs Kotlin 2.4.10 or later.
 - Follow the installing instructions on [pub.dev](https://pub.dev/packages/telemetrydecksdk/install).
 <!-- vale proselint.Cliches = YES -->
 
@@ -28,6 +30,7 @@ void main() {
   Telemetrydecksdk.start(
     const TelemetryManagerConfiguration(
       appID: "XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX",
+      namespace: "YOUR-NAMESPACE",
     ),
   );
 
@@ -41,11 +44,7 @@ Sending signals requires access to the internet so the following permissions sho
 
 ### Android
 
-Change the app's `AndroidManifest.xml` to include:
-
-```xml
-<uses-permission android:name="android.permission.INTERNET" />
-```
+Nothing to do here. The SDK already adds the `android.permission.INTERNET` permission to your app.
 
 ### macOS
 
@@ -85,7 +84,6 @@ You can append any number of custom attributes to a signal:
 ```dart
 Telemetrydecksdk.send("signal_type",
   additionalPayload: {"attributeName": "value"});
-}
 ```
 
 To temporarily stop sending signals (for example, if a user opts out):
@@ -95,6 +93,18 @@ Telemetrydecksdk.stop()
 ```
 
 In order to restart sending events, you will need to call the `start` method again.
+
+### Heartbeat signals
+
+To send a heartbeat signal for every minute your app is in use (for example, in a [DiGA app](../../articles/preset-diga-abem.md)):
+
+```dart
+// call this after start
+Telemetrydecksdk.startHeartbeatEvents(HeartbeatFrequency.minute);
+
+// stop sending heartbeats
+Telemetrydecksdk.stopHeartbeatEvents();
+```
 
 ### Additional configuration options
 
@@ -106,6 +116,7 @@ If you want to manually control whether test mode is active, you can set the `te
 Telemetrydecksdk.start(
   const TelemetryManagerConfiguration(
     appID: "XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX",
+    namespace: "YOUR-NAMESPACE",
     testMode: true
   ),
 );
@@ -120,6 +131,7 @@ void main() {
   Telemetrydecksdk.start(
     const TelemetryManagerConfiguration(
       appID: "XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX",
+      namespace: "YOUR-NAMESPACE",
       debug: true
     ),
   );
@@ -134,10 +146,13 @@ A tiny subset of our customers will want to use a custom signal ingestion server
 Telemetrydecksdk.start(
   const TelemetryManagerConfiguration(
     appID: "XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX",
+    namespace: "YOUR-NAMESPACE",
     apiBaseURL: "https://nom.telemetrydeck.com",
   ),
 );
 ```
+
+The SDK sends signals using the [Ingest API v3](../../ingest/v3.md), so make sure your server supports it.
 
 For more advanced configuration options, programmatic usage and information about signals, parameters and all other aspects of the SDK, check out the [README file](https://github.com/TelemetryDeck/FlutterSDK?tab=readme-ov-file#sending-signals).
 
