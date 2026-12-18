@@ -34,7 +34,7 @@ If you use [RevenueCat](https://revenuecat.com), you can use our [RevenueCat Set
 
 ## Using FreemiumKit
 
-If you use [FreemiumKit](https://freemiumkit.app), just add their SDKs `.onPurchaseCompleted` view modifier to your main view. It passes the `transaction` parameter to the closure, which you can directly pass to `TelemetryDeck.purchaseCompleted(transaction: transaction)`. Read the related section in their [setup guide](https://freemiumkit.app/documentation/freemiumkit/setupguide#Direct-Access-to-StoreKit-Transactions) to learn more.
+If you use [FreemiumKit](https://freemiumkit.app), just add their SDKs `.onPurchaseCompleted` view modifier to your main view. It passes the `transaction` parameter to the closure, and you can pass its product ID, price and currency to `TelemetryDeck.purchaseCompleted(productID:type:price:currencyCode:)`. Read the related section in their [setup guide](https://freemiumkit.app/documentation/freemiumkit/setupguide#Direct-Access-to-StoreKit-Transactions) to learn more.
 
 
 ## Effect on Privacy & App Tracking Transparency

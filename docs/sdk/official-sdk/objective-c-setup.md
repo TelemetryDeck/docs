@@ -10,6 +10,10 @@ tags:
 
 Objective-C apps (or mixed Swift/ObjC projects) can use the TelemetryDeck Swift SDK through Objective-C interop.
 
+!!! warning "Outdated"
+
+    SwiftSDK 3.0 no longer has an Objective-C API, so the Objective-C snippets on this page don't work with it.
+
 ## Installing the package
 
 1. Open Xcode and navigate to your project

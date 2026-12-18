@@ -67,6 +67,12 @@ TelemetryDeck provides its customers with standard dashboards regarding activati
 <!-- End_Parameter -->  
 
 <!-- Start_Parameter -->  
+**Name**: `TelemetryDeck.Acquisition.isNewInstall`</br>
+**Type**: Bool</br>
+**Description**: `true` on the first event after a new install was detected.
+<!-- End_Parameter -->  
+
+<!-- Start_Parameter -->  
 **Name**: `TelemetryDeck.Retention.averageSessionSeconds`</br>
 **Type**: String</br>
 **Description**: The average session duration in seconds of the respective user. Only past sessions are included, with the exception of the first session. During the first session the average is updated when an event is sent.

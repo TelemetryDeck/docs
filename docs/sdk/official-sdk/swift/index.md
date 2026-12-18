@@ -130,7 +130,15 @@ await TelemetryDeck.event(
 )
 ```
 
-Parameters accept `String`, `Bool`, `Int`, `Double`, `UUID`, and `Date` values. They're transmitted as native JSON types.
+Parameters accept `String`, `Bool`, `Int`, `Double`, `UUID`, and `Date` values, as well as arrays of these. They're transmitted as native JSON types.
+
+In synchronous code, like a button action, you can leave out the `await`. The event is then sent in the background:
+
+```swift
+Button("Bake") {
+    TelemetryDeck.event("Oven.startBaking")
+}
+```
 
 !!! note "Privacy"
 
@@ -144,7 +152,9 @@ TelemetryDeck auto-generates an anonymous user identifier per installation. If y
 await TelemetryDeck.setUserIdentifier("user@example.com")
 ```
 
-The identifier is hashed before it leaves the device. For details on how the default identifier is resolved per platform, cross-device tracking, and server-side usage, see [User Identification](swift-user-identification.md).
+The identifier isn't saved between launches, so set it again on every launch once `initialize` has finished.
+
+The identifier is hashed before it leaves the device. For details on how the default identifier is resolved per platform and cross-device tracking, see [User Identification](swift-user-identification.md).
 
 ## Configuration options
 
@@ -159,10 +169,12 @@ try await TelemetryDeck.initialize(
     testMode: nil,
     eventPrefix: "MyApp.",
     parameterPrefix: "MyApp.",
+    sendSessionStartedEvent: true,
     defaultParameters: [
         "theme": UserDefaults.standard.string(forKey: "theme") ?? "default",
         "tier": isPremium ? "premium" : "free"
-    ]
+    ],
+    inMemoryOnly: false
 )
 ```
 
@@ -175,6 +187,17 @@ try await TelemetryDeck.initialize(
 | `parameterPrefix` | Automatically prepended to all custom parameter keys |
 | `sendSessionStartedEvent` | Whether to fire `TelemetryDeck.Session.started` on each new session (default: `true`) |
 | `defaultParameters` | Key-value pairs included with every event |
+| `inMemoryOnly` | Keep everything in memory and write nothing to disk. |
+
+## Heartbeats
+
+To measure how long people actively use your app, turn on heartbeats after initializing. The SDK then sends a `TelemetryDeck.Session.heartbeat` event for every minute the app is in the foreground:
+
+```swift
+await TelemetryDeck.startHeartbeatEvents(.minute)
+```
+
+Call `await TelemetryDeck.stopHeartbeatEvents()` to turn them off again.
 
 ## Disabling analytics
 
@@ -189,6 +212,8 @@ Check the current state:
 ```swift
 let disabled = await TelemetryDeck.isAnalyticsDisabled
 ```
+
+The setting isn't saved, so call `setAnalyticsDisabled` on every launch. You can do that before `initialize`, so nothing gets sent at all.
 
 ## Shutting down
 

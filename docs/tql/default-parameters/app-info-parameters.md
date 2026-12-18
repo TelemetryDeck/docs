@@ -27,3 +27,9 @@ App Info Parameters provide information about the specific app build, such as ve
 **Type**: String</br>
 **Description**: The version and build number of the app, separated by a space.
 <!-- End_Parameter -->  
+
+<!-- Start_Parameter -->  
+**Name**: `TelemetryDeck.AppInfo.bundleIdentifier`</br>
+**Type**: String</br>
+**Description**: The bundle identifier of the app, e.g. `com.example.MyApp`.
+<!-- End_Parameter -->  

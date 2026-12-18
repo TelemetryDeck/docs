@@ -26,6 +26,7 @@ Information about the specific app build, such as version, build number, or SDKs
 - `TelemetryDeck.AppInfo.buildNumber` (String): The build number of the app.
 - `TelemetryDeck.AppInfo.version` (String): The version of the app.
 - `TelemetryDeck.AppInfo.versionAndBuildNumber` (String): The version and build number of the app, separated by a space.
+- `TelemetryDeck.AppInfo.bundleIdentifier` (String): The bundle identifier of the app, e.g. `com.example.MyApp`.
 
 ## Device
 
@@ -45,6 +46,13 @@ Information about the device running the application, such as operating system, 
 - `TelemetryDeck.Device.timeZone` (String): The time zone of the device.
 - `TelemetryDeck.Device.screenDensity` (Double): The screen density of the device.
 - `TelemetryDeck.Device.brand` (String): The brand of the device.
+- `TelemetryDeck.Device.Screens.Primary.width` (Int): The width of the primary screen in pixels.
+- `TelemetryDeck.Device.Screens.Primary.height` (Int): The height of the primary screen in pixels.
+- `TelemetryDeck.Device.Screens.Primary.resolution` (String): The width and height of the primary screen in pixels, e.g. `1290,2796`.
+- `TelemetryDeck.Device.Screens.All.width` (Array of Int): The widths of all connected screens in pixels.
+- `TelemetryDeck.Device.Screens.All.height` (Array of Int): The heights of all connected screens in pixels.
+- `TelemetryDeck.Device.Screens.All.resolution` (Array of String): The resolutions of all connected screens, in the same format as `Primary.resolution`.
+- `TelemetryDeck.Device.Screens.All.count` (Int): The number of connected screens.
 
 ## Run Context
 
@@ -183,6 +191,7 @@ Navigation analytics events have these parameters, which can be included in any 
 - `TelemetryDeck.Calendar.quarterOfYear`: The the quarter-of-year (1..4). For API 26 and earlier, it's the number of the month divided by 3.
 - `TelemetryDeck.Calendar.hourOfDay`: The hour-of-day (1..24) time component. 1 = 00:00-00:59, 10 = 09:00-09:59, 24 = 23:00-23:59.
 - `TelemetryDeck.Acquisition.firstSessionDate`: The date of the first session e.g. 2025-02-22
+- `TelemetryDeck.Acquisition.isNewInstall`: `true` on the first event after a new install was detected.
 - `TelemetryDeck.Retention.averageSessionSeconds`: The average session duration in seconds.
 - `TelemetryDeck.Retention.distinctDaysUsed`: The number of distinct dates on which the app was used.
 - `TelemetryDeck.Retention.totalSessionsCount`: The total number of sessions.

@@ -23,7 +23,7 @@ The original Swift SDK (called "SwiftClient") used a `TelemetryManager` singleto
 | `TelemetryManager.initialize(config:)` | `TelemetryDeck.initialize(appID:namespace:)` |
 | `TelemetryManager.send("event")` | `await TelemetryDeck.event("event")` |
 | `TelemetryManager.send("event", for: user)` | `await TelemetryDeck.event("event", customUserID: user)` |
-| `TelemetryManager.send("event", with: params)` | `await TelemetryDeck.event("event", parameters: params)` |
+| `TelemetryManager.send("event", with: params)` | `await TelemetryDeck.event("event", parameters: EventParameters(params))` |
 | `TelemetryManager.shared.hashedDefaultUser` | Not exposed directly; use `setUserIdentifier(_:)` |
 | `configuration.telemetryAllowDebugBuilds = true` | `testMode: false` parameter in `initialize` |
 | `import TelemetryClient` | `import TelemetryDeck` |
