@@ -25,6 +25,62 @@ To use TelemetryDeck for AbEM, first contact support to enable the DiGA AbEM fea
     await TelemetryDeck.stopHeartbeatEvents()
     ```
 
+=== "Kotlin SDK 7.4"
+
+    ```kotlin
+    // Patient has signed up for treatment
+    TelemetryDeck.signal(
+        "TelemetryDeck.DIGA.Treatment.started",
+        params = mapOf("TelemetryDeck.DIGA.Treatment.payer" to "statutoryInsurance")
+    )
+
+    // Patient has entirely finished treatment successfully
+    TelemetryDeck.signal("TelemetryDeck.DIGA.Treatment.finished")
+
+    // Patient has started a therapeutic session
+    TelemetryDeck.startHeartbeatEvents(HeartbeatFrequency.MINUTE)
+
+    // Patient has finished a therapeutic session
+    TelemetryDeck.stopHeartbeatEvents()
+    ```
+
+=== "Flutter SDK 5.1"
+
+    ```dart
+    // Patient has signed up for treatment
+    Telemetrydecksdk.send(
+      "TelemetryDeck.DIGA.Treatment.started",
+      additionalPayload: {"TelemetryDeck.DIGA.Treatment.payer": "statutoryInsurance"},
+    );
+
+    // Patient has entirely finished treatment successfully
+    Telemetrydecksdk.send("TelemetryDeck.DIGA.Treatment.finished");
+
+    // Patient has started a therapeutic session
+    Telemetrydecksdk.startHeartbeatEvents(HeartbeatFrequency.minute);
+
+    // Patient has finished a therapeutic session
+    Telemetrydecksdk.stopHeartbeatEvents();
+    ```
+
+=== "JavaScript SDK 3"
+
+    ```javascript
+    // Patient has signed up for treatment
+    await td.event('TelemetryDeck.DIGA.Treatment.started', {
+      'TelemetryDeck.DIGA.Treatment.payer': 'statutoryInsurance',
+    });
+
+    // Patient has entirely finished treatment successfully
+    await td.event('TelemetryDeck.DIGA.Treatment.finished');
+
+    // Patient has started a therapeutic session
+    td.startHeartbeat('minute');
+
+    // Patient has finished a therapeutic session
+    td.stopHeartbeat();
+    ```
+
 ## Required Events
 
 You'll need to send these types of events to TelemetryDeck to correctly perform the performance measurements:
