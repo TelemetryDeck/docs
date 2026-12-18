@@ -2,7 +2,7 @@
 title: DiGA AbEM Performance Metrics
 ---
 
-If your app qualifies as a DiGA (Digitale Gesundheits App), you are required to perform application-accopanying performance measurements ("anwendungsbegleitende Erfolgsmessung", or AbEM).
+If your app qualifies as a DiGA (Digitale Gesundheits App), you are required to perform application-accompanying performance measurements ("anwendungsbegleitende Erfolgsmessung", or AbEM).
 
 To use TelemetryDeck for AbEM, first contact support to enable the DiGA AbEM feature for your organization, then send the correct events via the SDK.
 
@@ -10,7 +10,10 @@ To use TelemetryDeck for AbEM, first contact support to enable the DiGA AbEM fea
 
     ```swift
     // Patient has signed up for treatment
-    await TelemetryDeck.event("TelemetryDeck.DIGA.Treatment.started")
+    await TelemetryDeck.event(
+        "TelemetryDeck.DIGA.Treatment.started",
+        parameters: ["TelemetryDeck.DIGA.Treatment.payer": "statutoryInsurance"]
+    )
 
     // Patient has entirely finished treatment successfully
     await TelemetryDeck.event("TelemetryDeck.DIGA.Treatment.finished")
@@ -41,6 +44,23 @@ You'll need to let TelemetryDeck know that a user has **started their treatment*
 If the user **cancels or abandons** their treatment, you don't need to send any more events. TelemetryDeck will notice the absence of events for this user automatically through the absence of heartbeat events.
 
 If the user **successfully** finishes their treatment, send a `TelemetryDeck.DIGA.Treatment.finished` event. This will let TelemetryDeck know to count the user as successfully treated instead of an abandonment.
+
+## Payer parameter
+
+Send the parameter `TelemetryDeck.DIGA.Treatment.payer` with each `TelemetryDeck.DIGA.Treatment.started` event. It tells TelemetryDeck who pays for the treatment.
+
+| Value | Meaning |
+|---|---|
+| `statutoryInsurance` | A statutory health insurance pays for the treatment ("gesetzliche Krankenversicherung"). |
+| `selfPayer` | The patient pays for the treatment ("Selbstzahler"). |
+
+The AbEM regulations ask for results without self-payers. TelemetryDeck therefore leaves treatments with the value `selfPayer` out of the AbEM report, and out of the number of redeemed prescriptions.
+
+A start event without the parameter counts as `statutoryInsurance`. The data quality page of the DiGA AbEM dashboard shows how many patients have a start event without a payer value.
+
+## Follow-up prescriptions
+
+If a patient redeems a follow-up prescription ("Folgeverordnung"), send `TelemetryDeck.DIGA.Treatment.started` again for the same user. TelemetryDeck counts a treatment of a patient who has an earlier start event as a direct follow-up prescription. The AbEM report shows the number of these prescriptions, and leaves them out of its results, as the regulations ask.
 
 ## Heartbeat events
 
