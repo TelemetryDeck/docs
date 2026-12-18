@@ -4,7 +4,7 @@ title: DiGA AbEM Performance Metrics
 
 If your app qualifies as a DiGA (Digitale Gesundheits App), you are required to perform application-accompanying performance measurements ("anwendungsbegleitende Erfolgsmessung", or AbEM).
 
-To use TelemetryDeck for AbEM, first contact support to enable the DiGA AbEM feature for your organization, then send the correct events via the SDK.
+To use TelemetryDeck for AbEM, first contact support to buy the DiGA AbEM feature for your organization, then send the correct events via the SDK.
 
 === "Swift SDK 3"
 
@@ -105,10 +105,10 @@ If the user **successfully** finishes their treatment, send a `TelemetryDeck.DIG
 
 Send the parameter `TelemetryDeck.DIGA.Treatment.payer` with each `TelemetryDeck.DIGA.Treatment.started` event. It tells TelemetryDeck who pays for the treatment.
 
-| Value | Meaning |
-|---|---|
+| Value                | Meaning                                                                                  |
+| -------------------- | ---------------------------------------------------------------------------------------- |
 | `statutoryInsurance` | A statutory health insurance pays for the treatment ("gesetzliche Krankenversicherung"). |
-| `selfPayer` | The patient pays for the treatment ("Selbstzahler"). |
+| `selfPayer`          | The patient pays for the treatment ("Selbstzahler").                                     |
 
 The AbEM regulations ask for results without self-payers. TelemetryDeck therefore leaves treatments with the value `selfPayer` out of the AbEM report, and out of the number of redeemed prescriptions.
 
