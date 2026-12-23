@@ -7,7 +7,7 @@ tags:
 
 ## Introduction
 
-An Apache Druid query always needs at least one specified time interval to run against. In TelemetryDeck this can be a specific time interval (such as 'June 1st, 2022 to June 31st, 2022') or a relative time interval (such as 'the last 30 days'). In case none of the two is specified in the query, the time interval selected for the dashboard is applied. In all cases the respective time is parsed into specific time intervals when a query is executed.
+An Apache Druid query always needs at least one specified time interval to run against. In TelemetryDeck this can be a specific time interval (such as 'June 1st, 2022 to June 30th, 2022') or a relative time interval (such as 'the last 30 days'). In the TelemetryDeck dashboard, the time interval selected for the dashboard is applied if neither is specified. Queries sent via the API must specify one of them. In all cases the respective time is parsed into specific time intervals when a query is executed.
 
 ## Specifics & Examples
 
